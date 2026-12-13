@@ -63,7 +63,10 @@ docs/                   手順書・注意事項
 | 項目 | 内容 |
 |---|---|
 | `settings.candidate_title` | 名前の下に出る肩書き |
-| `message` | ごあいさつの「なぜ、県政へ。」（見出しと本文） |
+| `settings.office_fax` | フッターの FAX 番号 |
+| `policy_heading` | 「目指すこと」の見出し（県政パンチ！）と、その下のひと言 |
+| `achievements` | 「3期12年の政治実績」の項目（見出しの1文字目が丸で囲まれます） |
+| `message` | ごあいさつの見出しと本文 |
 | `slogans` | 流れる文字の帯に出す合言葉 |
 | `highlights` | 「数字で見る、これまで。」の数字 |
 | `farm` | 「農園とお店」の欄 |

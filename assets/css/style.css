@@ -96,6 +96,19 @@ h1, h2, h3 {
 
 .policy-num, .tl-year, .post-date, .sec-no, .stat-value { font-family: var(--num); font-weight: 500; font-variant-numeric: lining-nums; letter-spacing: .02em; }
 
+/* 見出しの頭文字を丸で囲む（後援会だよりと同じ見せ方）。明るい面では緑、緑の面では黄色、黄色の面では深い緑 */
+.initial {
+  display: inline-block; width: 1.42em; height: 1.42em; margin-right: .1em; border-radius: 50%;
+  background: var(--green-strong); color: #fff; line-height: 1.42em; text-align: center; vertical-align: .02em;
+  font-size: .96em; letter-spacing: 0; text-indent: 0; font-feature-settings: normal;
+}
+.vision .initial { background: var(--yellow); color: var(--ink); }
+.pillars .initial { background: var(--deep); color: var(--on-dark); }
+.policy:hover .initial { background: var(--deep); color: var(--on-dark); }
+/* 見出しの上の小さなラベル */
+.kicker { margin-bottom: var(--s3); font-weight: 700; font-size: var(--t-sm); letter-spacing: .3em; color: var(--green); }
+.vision .kicker { color: var(--yellow); }
+
 /* セクション番号（小さな数字＋線） */
 .sec-no { display: flex; align-items: center; gap: 14px; font-size: 1.125rem; line-height: 1; letter-spacing: .14em; margin-bottom: var(--s5); color: var(--ink-soft); }
 .sec-no::after { content: ""; width: 56px; height: 1px; background: currentColor; transform-origin: left; }
@@ -241,7 +254,7 @@ h1, h2, h3 {
     padding: 0; background: none; color: inherit; overflow: visible; visibility: visible; clip-path: none; transition: none;
   }
   .gnav a {
-    position: relative; min-height: 44px; border: 0; opacity: 1; transform: none; transition: none;
+    position: relative; justify-content: center; min-width: 44px; min-height: 44px; border: 0; opacity: 1; transform: none; transition: none;
     font-family: var(--gothic); font-weight: 500; font-size: 14px; letter-spacing: .1em;
   }
   .gnav a::after { position: absolute; left: 0; right: 0; bottom: 8px; width: auto; height: 1px; margin: 0; border: 0; background: currentColor; opacity: 1; transform: scaleX(0); transform-origin: right; transition: transform .45s var(--ease-out); }
@@ -436,25 +449,21 @@ h1, h2, h3 {
 .pillars-head h2 { font-size: var(--t-lg); letter-spacing: .12em; line-height: 1.5; }
 .pillars-list { margin-top: var(--s4); border-top: 1px solid var(--ink); }
 .pillars-list a {
-  display: grid; grid-template-columns: 2.6rem auto minmax(0, 1fr) auto; align-items: center; column-gap: 12px;
+  display: grid; grid-template-columns: 2.6rem minmax(0, 1fr) auto; align-items: center; column-gap: 12px;
   min-height: 72px; padding: 10px 4px 10px 0; border-bottom: 1px solid rgba(19, 36, 26, .3); color: var(--ink); text-decoration: none;
 }
 .pillar-no { font-family: var(--num); font-weight: 500; font-size: 1.875rem; line-height: 1; font-variant-numeric: lining-nums; }
-.pillar-icon { display: flex; }
-.pillar-icon svg { width: 30px; height: 30px; }
 .pillar-title { font-family: var(--mincho); font-weight: 800; font-size: 1.1875rem; line-height: 1.5; letter-spacing: .06em; font-feature-settings: "palt"; text-wrap: balance; }
 .pillar-arrow { width: 9px; height: 9px; margin: 0 6px 4px; border-right: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); transform: rotate(45deg); transition: transform .3s var(--ease); }
 .pillars-list a:hover .pillar-arrow { transform: translateY(4px) rotate(45deg); }
 
 @media (min-width: 900px) {
-  .pillars-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); column-gap: var(--s5); margin-top: var(--s5); border-top: 0; }
+  .pillars-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--s5); row-gap: var(--s5); margin-top: var(--s5); border-top: 0; }
   .pillars-list a {
     position: relative; height: 100%; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr auto; row-gap: 18px; align-items: start;
     min-height: 0; padding: 20px 0 6px; border-top: 1px solid var(--ink); border-bottom: 0;
   }
   .pillar-no { font-size: 3rem; }
-  .pillar-icon { justify-self: end; }
-  .pillar-icon svg { width: 40px; height: 40px; }
   .pillar-title { grid-column: 1 / -1; font-size: clamp(1.25rem, 1.75vw, 1.5rem); line-height: 1.55; }
   .pillar-arrow { grid-column: 2; grid-row: 3; justify-self: end; align-self: end; margin: 0 8px 12px 0; }
   .pillar-title { grid-column: 1 / -1; grid-row: 2; }
@@ -504,6 +513,21 @@ h1, h2, h3 {
 @media (min-width: 900px) { .stats-list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s7); } }
 
 /* ============================================================
+ * 9-2. 3期12年の実績 ― 頭文字の丸と、短い説明のカード
+ * ============================================================ */
+.achievements-head h2 { font-size: var(--t-2xl); letter-spacing: .1em; line-height: 1.25; }
+.achievements-lead { margin-top: var(--s4); max-width: 36em; color: var(--ink-soft); }
+.achievements-list { display: grid; grid-template-columns: 1fr; gap: var(--s4); margin-top: var(--s7); }
+.achievements-list li { padding: 24px 22px 26px; background: #fff; border-top: 3px solid var(--green-strong); box-shadow: 0 1px 0 var(--line); }
+.achievements-list h3 { font-weight: 800; font-size: var(--t-md); line-height: 1.6; letter-spacing: .04em; }
+.achievements-list p { margin-top: var(--s3); font-size: 1rem; line-height: 1.9; color: var(--ink-soft); }
+@media (min-width: 720px) { .achievements-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s5); } }
+@media (min-width: 1080px) {
+  .achievements-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .achievements-list li { padding: 30px 28px 32px; }
+}
+
+/* ============================================================
  * 10. プロフィール
  * ============================================================ */
 .profile { background: var(--paper-tint); }
@@ -512,6 +536,7 @@ h1, h2, h3 {
 .profile-name small { display: block; font-family: var(--gothic); font-weight: 500; font-size: var(--t-xs); letter-spacing: .34em; color: var(--ink-soft); }
 .profile-title { margin-top: 6px; font-size: var(--t-sm); line-height: 1.7; color: var(--ink-soft); }
 .profile-body { margin-top: var(--s7); }
+.profile-catch { margin-bottom: var(--s5); font-weight: 800; font-size: var(--t-xl); line-height: 1.55; letter-spacing: .06em; color: var(--green); }
 .profile .prose { margin-top: 0; }
 .facts { margin-top: var(--s7); border-top: 1px solid var(--line-strong); }
 .facts > div { display: grid; grid-template-columns: 1fr; gap: 2px; padding: var(--s5) 0; border-bottom: 1px solid var(--line); }
@@ -590,6 +615,7 @@ h1, h2, h3 {
  * ============================================================ */
 .vision { background: var(--deep); color: var(--on-dark); overflow: hidden; }
 .vision-head h2 { font-size: var(--t-2xl); letter-spacing: .14em; line-height: 1.25; }
+.vision-lead { margin-top: var(--s4); font-family: var(--mincho); font-weight: 800; font-size: var(--t-lg); line-height: 1.6; letter-spacing: .08em; color: var(--yellow); }
 .policies { margin-top: var(--s7); }
 .policy { position: relative; display: grid; grid-template-columns: 1fr; padding: var(--s6) 0 40px; isolation: isolate; }
 /* 行の上の線が、左から右へ引かれる */
@@ -599,8 +625,6 @@ h1, h2, h3 {
 .policy { scroll-margin-top: calc(var(--header-h) + 12px); }
 .policy-mark { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); }
 .policy-num { font-size: 4rem; line-height: 1; color: var(--yellow); }
-.policy-icon { display: flex; color: var(--yellow); }
-.policy-icon svg { width: 46px; height: 46px; }
 .policy h3 { margin-top: var(--s4); font-size: var(--t-xl); line-height: 1.5; letter-spacing: .08em; }
 .policy-text { margin-top: var(--s3); }
 .policy .summary { font-family: var(--mincho); font-weight: 600; font-size: var(--t-md); line-height: 1.9; letter-spacing: .06em; color: var(--on-dark); }
@@ -611,17 +635,16 @@ h1, h2, h3 {
   .policy { grid-template-columns: minmax(0, 2fr) minmax(0, 5fr) minmax(0, 5fr); column-gap: var(--s6); align-items: start; padding: 56px 0 60px; transition: padding .6s var(--ease-out); }
   .policy-mark { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 26px; transition: transform .7s var(--ease-out); }
   .policy-num { font-size: clamp(5rem, 8vw, 7.5rem); line-height: .85; }
-  .policy-icon svg { width: 52px; height: 52px; }
   .policy h3 { margin-top: 6px; font-size: clamp(1.75rem, 2.6vw, 2.5rem); transition: transform .7s var(--ease-out); }
   .policy-text { margin-top: 12px; }
   /* ホバー：わら色の面が左からすっと入り、文字が墨になる */
   .policy::after { content: ""; position: absolute; inset: 0 calc(var(--gutter) * -1); z-index: -1; background: var(--yellow); transform: scaleX(0); transform-origin: right; transition: transform .7s var(--ease-out); }
   @media (hover: hover) {
     .policy:hover::after { transform: scaleX(1); transform-origin: left; }
-    .policy:hover, .policy:hover .policy-num, .policy:hover .policy-icon, .policy:hover .summary, .policy:hover .detail { color: var(--ink); }
+    .policy:hover, .policy:hover .policy-num, .policy:hover .summary, .policy:hover .detail { color: var(--ink); }
     .policy:hover .policy-mark, .policy:hover h3 { transform: translateX(16px); }
   }
-  .policy, .policy-num, .policy-icon, .policy .summary, .policy .detail { transition-property: color, transform; transition-duration: .5s; transition-timing-function: var(--ease-out); }
+  .policy, .policy-num, .policy .summary, .policy .detail { transition-property: color, transform; transition-duration: .5s; transition-timing-function: var(--ease-out); }
 }
 
 /* ============================================================
@@ -792,7 +815,7 @@ h1, h2, h3 {
 @supports not (-webkit-text-stroke: 1px #000) { .footer-name { color: rgba(242, 230, 30, .3); } }
 .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: var(--s6); }
 .f-name { font-family: var(--mincho); font-weight: 600; font-size: 1.375rem; letter-spacing: .16em; line-height: 1.5; }
-.f-addr { margin-top: var(--s3); color: var(--on-dark-soft); }
+.f-addr { margin-top: var(--s3); color: var(--on-dark-soft); word-break: keep-all; } /* 郵便番号と住所の間で折り返す */
 .f-contact { margin-top: var(--s2); }
 .f-contact > div { display: flex; align-items: center; gap: var(--s4); min-height: 44px; }
 .f-contact dt { flex: none; width: 4.5em; font-size: var(--t-xs); font-weight: 700; letter-spacing: .2em; color: var(--on-dark-soft); }

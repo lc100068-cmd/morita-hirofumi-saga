@@ -57,16 +57,11 @@
     web: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
   };
 
-  /* ---------- 「目指すこと」のアイコン（見出しの言葉から選ぶ。合うものがなければ出さない） ---------- */
-  var POLICY_ICONS = [
-    [/農|食/, '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 42V22"/><path d="M24 27c0-7-5-11-13-11 0 8 5 12 13 11z"/><path d="M24 22c0-8 5-13 13-13 0 9-5 14-13 13z"/><path d="M13 42h22"/></svg>'],
-    [/財政|税|負担|予算/, '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 7v34M14 41h20M9 14h30"/><path d="M9 14L3.5 27a5.5 5.5 0 0 0 11 0z"/><path d="M39 14l-5.5 13a5.5 5.5 0 0 0 11 0z"/></svg>'],
-    [/子ども|こども|若者|教育|学び/, '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 14c-4-3-9-4-17-4v26c8 0 13 1 17 4 4-3 9-4 17-4V10c-8 0-13 1-17 4z"/><path d="M24 14v26"/></svg>'],
-    [/地域|可能性|交通|まち|産業|観光/, '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 43S11 31 11 20.5a13 13 0 0 1 26 0C37 31 24 43 24 43z"/><circle cx="24" cy="20.5" r="4.5"/></svg>'],
-  ];
-  function policyIcon(title) {
-    for (var i = 0; i < POLICY_ICONS.length; i++) if (POLICY_ICONS[i][0].test(String(title || ''))) return POLICY_ICONS[i][1];
-    return '';
+  /* ---------- 見出しの頭文字を丸で囲む（後援会だよりと同じ見せ方。読み上げは元の見出しのまま） ---------- */
+  function titleNodes(title) {
+    var chars = Array.from(String(title || ''));
+    if (!chars.length) return [];
+    return [el('span', { class: 'initial', text: chars[0] }), chars.slice(1).join('')];
   }
 
   /* ---------- データ取得 ---------- */
@@ -258,13 +253,10 @@
     var pol = $('#policies'), pillars = $('#pillars-list'), polN = 0;
     (d.policies || []).forEach(function (p) {
       if (!p.title) return;
-      var no = pad2(++polN), icon = policyIcon(p.title);
+      var no = pad2(++polN);
       pol.appendChild(el('li', { class: 'policy', id: 'policy-' + polN, 'data-reveal': '' }, [
-        el('p', { class: 'policy-mark', 'aria-hidden': 'true' }, [
-          el('span', { class: 'policy-num', text: no }),
-          icon ? el('span', { class: 'policy-icon', html: icon }) : null,
-        ]),
-        el('h3', { text: p.title }),
+        el('p', { class: 'policy-mark', 'aria-hidden': 'true' }, [el('span', { class: 'policy-num', text: no })]),
+        el('h3', {}, titleNodes(p.title)),
         el('div', { class: 'policy-text' }, [
           p.summary ? el('p', { class: 'summary', text: p.summary }) : null,
           p.detail ? el('p', { class: 'detail', text: p.detail }) : null,
@@ -273,14 +265,33 @@
       pillars.appendChild(el('li', { 'data-reveal': '', style: '--d:' + ((polN - 1) * 0.08) + 's' }, [
         el('a', { href: '#policy-' + polN }, [
           el('span', { class: 'pillar-no', 'aria-hidden': 'true', text: no }),
-          icon ? el('span', { class: 'pillar-icon', html: icon }) : null,
-          el('span', { class: 'pillar-title', text: p.title }),
+          el('span', { class: 'pillar-title' }, titleNodes(p.title)),
           el('span', { class: 'pillar-arrow', 'aria-hidden': 'true' }),
         ]),
       ]));
     });
     if (!pol.children.length) $('#vision').hidden = true;
     $('#pillars').hidden = !pillars.children.length;
+    // 目指すことの見出し（policy_heading があれば、その言葉にして、上に「目指すこと」を小さく出す）
+    var ph = d.policy_heading;
+    if (ph && ph.title) {
+      var vh = $('#vision-h');
+      vh.textContent = ph.title; splitHeading(vh);
+      $('#vision-kicker').hidden = false;
+      if (ph.lead) { $('#vision-lead').textContent = ph.lead; $('#vision-lead').hidden = false; }
+    }
+
+    // 3期12年の実績（achievements があるときだけ）
+    var ach = $('#achievements-list');
+    (d.achievements || []).forEach(function (a, i) {
+      if (!a || !a.title) return;
+      ach.appendChild(el('li', { 'data-reveal': '', style: '--d:' + ((i % 3) * 0.08) + 's' }, [
+        el('h3', {}, titleNodes(a.title)),
+        a.text ? el('p', { text: a.text }) : null,
+      ]));
+    });
+    $('#achievements').hidden = !ach.children.length;
+    if (!ach.children.length && $('.gnav [data-for="achievements"]')) $('.gnav [data-for="achievements"]').hidden = true;
 
     // 年表（「2014年」「2026年2月」は、年の数字を大きく見せる）
     var tl = $('#timeline');
@@ -307,6 +318,7 @@
 
     // フッター（連絡先の表示欄）
     if (s.office_tel) { $('#f-tel').textContent = ''; $('#f-tel').appendChild(el('a', { href: 'tel:' + s.office_tel.replace(/[^\d+]/g, ''), text: s.office_tel })); }
+    if (s.office_fax) { $('#f-fax').textContent = s.office_fax; $('#f-fax-row').hidden = false; }
     if (s.office_email) { $('#f-mail').textContent = ''; $('#f-mail').appendChild(el('a', { href: 'mailto:' + s.office_email, text: s.office_email })); }
     $('#year').textContent = new Date().getFullYear();
 
