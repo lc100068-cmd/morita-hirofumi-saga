@@ -214,13 +214,16 @@
 
   <!-- 3期12年の実績（data/site.json の achievements があるときだけ表示） -->
   <section class="section achievements" id="achievements" aria-labelledby="achievements-h" hidden>
-    <div class="wrap">
-      <header class="achievements-head" data-reveal>
+    <!-- 見出しは、後援会だよりと同じ「緑の帯に黄色の文字」。画面に入ると左から帯が伸びる -->
+    <header class="band achievements-head" data-reveal>
+      <div class="wrap">
         <p class="sec-no" aria-hidden="true"></p>
         <p class="kicker">これまでの実績</p>
-        <h2 id="achievements-h" data-split>3期12年の政治実績</h2>
-        <p class="achievements-lead">吉野ヶ里町議会議員として3期12年、地域の現場の声を伺いながら、さまざまな課題と向き合ってきました。</p>
-      </header>
+        <h2 id="achievements-h" data-split>3期12年の政治実績。</h2>
+      </div>
+    </header>
+    <div class="wrap">
+      <p class="achievements-lead" data-reveal>吉野ヶ里町議会議員として3期12年、地域の現場の声を伺いながら、さまざまな課題と向き合ってきました。</p>
       <ul class="achievements-list" id="achievements-list"></ul>
     </div>
   </section>
@@ -238,7 +241,7 @@
         <p class="profile-title" data-bind="candidate_title"></p>
       </header>
       <div class="profile-body">
-        <h3 class="profile-catch" data-reveal>地域の声を県政へ届ける！<br>モリタ浩文って、どんな人？</h3>
+        <h3 class="profile-catch" data-reveal><span>地域の声を県政へ届ける！</span><span>モリタ浩文って、どんな人？</span></h3>
         <div class="prose" id="bio" data-reveal></div>
         <dl class="facts" id="facts" data-reveal></dl>
       </div>

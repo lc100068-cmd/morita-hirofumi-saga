@@ -515,8 +515,23 @@ h1, h2, h3 {
 /* ============================================================
  * 9-2. 3期12年の実績 ― 頭文字の丸と、短い説明のカード
  * ============================================================ */
-.achievements-head h2 { font-size: var(--t-2xl); letter-spacing: .1em; line-height: 1.25; }
-.achievements-lead { margin-top: var(--s4); max-width: 36em; color: var(--ink-soft); }
+/* 緑の帯の見出し（後援会だよりと同じ。帯は画面の端から端まで） */
+.achievements { padding-top: 0; }
+.band { position: relative; isolation: isolate; background: var(--green); color: var(--on-dark); padding-block: clamp(40px, 6vw, 72px) clamp(36px, 5.4vw, 64px); }
+.band::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--green); }
+.band .sec-no { color: var(--yellow); }
+.band .kicker { color: var(--on-dark); }
+.band h2 { color: var(--yellow); font-weight: 800; font-size: var(--t-2xl); letter-spacing: .08em; line-height: 1.25; }
+/* 画面に入ると、緑の帯が左から右へ伸び、そのあと文字が現れる（帯そのものは隠さないので、画面に入ったことを検知できる） */
+.js .band[data-reveal] { opacity: 1; transform: none; background-color: transparent; }
+/* 伸び終わったら、帯そのものも緑にする（色の確認ツールや読み上げでも正しく判定されるように） */
+.js .band[data-reveal].is-in { background-color: var(--green); transition: background-color 0s linear 1s; }
+.js .band[data-reveal]::before { transform: scaleX(0); transform-origin: left; transition: transform 1s cubic-bezier(.7, 0, .2, 1); }
+.js .band[data-reveal].is-in::before { transform: none; }
+.js .band[data-reveal] .wrap > p { opacity: 0; transition: opacity .6s var(--ease) .55s; }
+.js .band[data-reveal].is-in .wrap > p { opacity: 1; }
+.band .split .ch > span { transition-delay: calc(var(--i) * 55ms + .5s); }
+.achievements-lead { margin-top: var(--s6); max-width: 36em; color: var(--ink-soft); }
 .achievements-list { display: grid; grid-template-columns: 1fr; gap: var(--s4); margin-top: var(--s7); }
 .achievements-list li { padding: 24px 22px 26px; background: #fff; border-top: 3px solid var(--green-strong); box-shadow: 0 1px 0 var(--line); }
 .achievements-list h3 { font-weight: 800; font-size: var(--t-md); line-height: 1.6; letter-spacing: .04em; }
@@ -536,7 +551,13 @@ h1, h2, h3 {
 .profile-name small { display: block; font-family: var(--gothic); font-weight: 500; font-size: var(--t-xs); letter-spacing: .34em; color: var(--ink-soft); }
 .profile-title { margin-top: 6px; font-size: var(--t-sm); line-height: 1.7; color: var(--ink-soft); }
 .profile-body { margin-top: var(--s7); }
-.profile-catch { margin-bottom: var(--s5); font-weight: 800; font-size: var(--t-xl); line-height: 1.55; letter-spacing: .06em; color: var(--green); }
+/* どんな人？：後援会だよりと同じ、緑の帯に黄色の文字 */
+.profile-catch {
+  margin-bottom: var(--s6); padding: 18px 22px 20px; background: var(--green); color: var(--yellow);
+  font-weight: 800; font-size: var(--t-xl); line-height: 1.5; letter-spacing: .06em;
+}
+.profile-catch span { display: inline-block; }
+.profile-catch span + span { color: var(--on-dark); }
 .profile .prose { margin-top: 0; }
 .facts { margin-top: var(--s7); border-top: 1px solid var(--line-strong); }
 .facts > div { display: grid; grid-template-columns: 1fr; gap: 2px; padding: var(--s5) 0; border-bottom: 1px solid var(--line); }
@@ -864,6 +885,8 @@ h1, h2, h3 {
   .js .sc-stars, .js .sc-fence, .js .sc-river, .js .sc-water, .js .sc-wheel > path:last-child, .js .sc-wheel circle:nth-of-type(3) { opacity: 1; }
   .hero-photo { transform: none; }
   .policy::before, .js .sec-no::after { transform: none; }
+  .js .band[data-reveal]::before { transform: none; }
+  .js .band[data-reveal] .wrap > p { opacity: 1; }
   .greeting-lead .ch { opacity: 1; }
   .timeline::after { transform: none; }
   .timeline li::after { transform: none; }
