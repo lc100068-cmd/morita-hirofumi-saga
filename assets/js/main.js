@@ -152,6 +152,11 @@
   function render(d) {
     var s = d.settings || {};
 
+    // HTML に最初から書き込んである中身（tools/build-static.mjs が作る。JavaScript を動かさない AI の巡回ロボットむけ）を、
+    // いったん空にしてから描き直す（同じ内容が二重にならないように）
+    ['#message-body', '#bio', '#facts', '#policies', '#pillars-list', '#stats-list', '#achievements-list', '#timeline', '#posts',
+      '#sns-links', '#sns-mini', '#farm-text', '#farm-facts', '#farm-shops', '#farm-links'].forEach(function (q) { var n = $(q); if (n) n.textContent = ''; });
+
     $$('[data-bind]').forEach(function (n) {
       var v = s[n.getAttribute('data-bind')];
       if (v != null && v !== '') n.textContent = v; else if (!n.textContent.trim()) n.hidden = true;

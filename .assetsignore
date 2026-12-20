@@ -1,0 +1,12 @@
+# Cloudflare で公開しないもの（作業用の資料・管理画面のプログラム・設定ファイル）
+.git
+.github
+node_modules
+docs
+gas
+tools
+README.md
+wrangler.jsonc
+package.json
+package-lock.json
+.wrangler

@@ -1,0 +1,14 @@
+# Cloudflare で公開するときの、ファイルごとの設定
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+
+/robots.txt
+  Content-Type: text/plain; charset=utf-8
+
+# 内容のデータは、更新がすぐ届くように毎回確認させる
+/data/*
+  Cache-Control: no-cache
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin

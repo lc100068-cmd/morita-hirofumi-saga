@@ -1,0 +1,15 @@
+// Cloudflare で公開するための設定（いまのサイトを、そのまま静的なファイルとして配信する）
+//
+// - "name" が公開アドレスの前半になります：https://<name>.<アカウントのサブドメイン>.workers.dev
+//   変えたいときは、ここを書き換えて GitHub に入れると、次の公開から新しい名前になります。
+// - 公開するファイルから外すもの（作業用の資料など）は .assetsignore に書いてあります。
+// - 独自ドメイン（例：morita-hirofumi.com）を使うときは、Cloudflare の管理画面でこの Worker に割り当てます。
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "morita-hirofumi",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./",
+    "not_found_handling": "404-page"
+  }
+}

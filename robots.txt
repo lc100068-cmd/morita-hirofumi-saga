@@ -1,0 +1,20 @@
+# 検索エンジン・AI検索の巡回ロボットむけ（tools/build-static.mjs で作成）
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bingbot
+User-agent: Googlebot
+User-agent: *
+Allow: /
+Disallow: /docs/
+Disallow: /gas/
+Disallow: /tools/
+
+Sitemap: https://lc100068-cmd.github.io/moritasan-Saga-Prefectural-Assembly-election/sitemap.xml
