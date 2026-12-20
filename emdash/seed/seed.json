@@ -1,0 +1,939 @@
+{
+  "$schema": "https://emdashcms.com/seed.schema.json",
+  "version": "1",
+  "meta": {
+    "name": "森田浩文 活動サイト",
+    "description": "神埼・吉野ヶ里の声を、県政へ。",
+    "author": "森田浩文 後援会事務所"
+  },
+  "settings": {
+    "title": "森田浩文 活動サイト",
+    "tagline": "神埼・吉野ヶ里の声を、県政へ。",
+    "timezone": "Asia/Tokyo"
+  },
+  "collections": [
+    {
+      "slug": "site",
+      "label": "サイトの基本情報",
+      "labelSingular": "サイトの基本情報",
+      "supports": [
+        "revisions"
+      ],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "管理用の名前（サイトには出ません）",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "candidate_name",
+          "label": "名前（姓と名の間に空白）",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "candidate_kana",
+          "label": "ふりがな（姓と名の間に空白）",
+          "type": "string"
+        },
+        {
+          "slug": "candidate_title",
+          "label": "肩書き（名前の下に出ます）",
+          "type": "string"
+        },
+        {
+          "slug": "election_label",
+          "label": "選挙の名前",
+          "type": "string"
+        },
+        {
+          "slug": "district",
+          "label": "選挙区",
+          "type": "string"
+        },
+        {
+          "slug": "catchphrase",
+          "label": "キャッチコピー",
+          "type": "string"
+        },
+        {
+          "slug": "photo",
+          "label": "最初の画面の写真（アップロードすると、こちらが使われます）",
+          "type": "image"
+        },
+        {
+          "slug": "photo_url",
+          "label": "写真のアドレス（アップロードしないとき）",
+          "type": "string"
+        },
+        {
+          "slug": "lead",
+          "label": "ごあいさつ：最初のひと言",
+          "type": "text"
+        },
+        {
+          "slug": "message_title",
+          "label": "ごあいさつ：見出し",
+          "type": "string"
+        },
+        {
+          "slug": "message_body",
+          "label": "ごあいさつ：本文（空行で段落を分けます）",
+          "type": "text"
+        },
+        {
+          "slug": "policy_heading_title",
+          "label": "目指すこと：見出し（例：県政パンチ！）",
+          "type": "string"
+        },
+        {
+          "slug": "policy_heading_lead",
+          "label": "目指すこと：見出しの下のひと言",
+          "type": "string"
+        },
+        {
+          "slug": "slogans",
+          "label": "流れる文字の帯（1行に1つ）",
+          "type": "text"
+        },
+        {
+          "slug": "highlights",
+          "label": "数字で見る、これまで",
+          "type": "repeater",
+          "validation": {
+            "subFields": [
+              {
+                "slug": "value",
+                "label": "数字",
+                "type": "string"
+              },
+              {
+                "slug": "unit",
+                "label": "単位",
+                "type": "string"
+              },
+              {
+                "slug": "label",
+                "label": "説明",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        {
+          "slug": "bio",
+          "label": "プロフィール：どんな人？（空行で段落を分けます）",
+          "type": "text"
+        },
+        {
+          "slug": "profile_facts",
+          "label": "プロフィール：表（内容は「／」で行を分けます）",
+          "type": "repeater",
+          "validation": {
+            "subFields": [
+              {
+                "slug": "label",
+                "label": "項目",
+                "type": "string"
+              },
+              {
+                "slug": "value",
+                "label": "内容",
+                "type": "text"
+              }
+            ]
+          }
+        },
+        {
+          "slug": "sns",
+          "label": "SNS（種類：instagram / facebook / line / tiktok / x / youtube）",
+          "type": "repeater",
+          "validation": {
+            "subFields": [
+              {
+                "slug": "platform",
+                "label": "種類",
+                "type": "string"
+              },
+              {
+                "slug": "label",
+                "label": "表示名",
+                "type": "string"
+              },
+              {
+                "slug": "url",
+                "label": "アドレス",
+                "type": "url"
+              }
+            ]
+          }
+        },
+        {
+          "slug": "farm_title",
+          "label": "農園とお店：見出し",
+          "type": "string"
+        },
+        {
+          "slug": "farm_name",
+          "label": "農園とお店：農園の名前",
+          "type": "string"
+        },
+        {
+          "slug": "farm_lead",
+          "label": "農園とお店：最初のひと言",
+          "type": "text"
+        },
+        {
+          "slug": "farm_body",
+          "label": "農園とお店：本文（空行で段落を分けます）",
+          "type": "text"
+        },
+        {
+          "slug": "farm_facts",
+          "label": "農園とお店：数字",
+          "type": "repeater",
+          "validation": {
+            "subFields": [
+              {
+                "slug": "value",
+                "label": "数字",
+                "type": "string"
+              },
+              {
+                "slug": "unit",
+                "label": "単位",
+                "type": "string"
+              },
+              {
+                "slug": "label",
+                "label": "説明",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        {
+          "slug": "farm_shops",
+          "label": "農園とお店：お店",
+          "type": "repeater",
+          "validation": {
+            "subFields": [
+              {
+                "slug": "name",
+                "label": "店名",
+                "type": "string"
+              },
+              {
+                "slug": "place",
+                "label": "場所",
+                "type": "string"
+              },
+              {
+                "slug": "desc",
+                "label": "紹介",
+                "type": "text"
+              }
+            ]
+          }
+        },
+        {
+          "slug": "farm_note",
+          "label": "農園とお店：注意書き",
+          "type": "string"
+        },
+        {
+          "slug": "farm_links",
+          "label": "農園とお店：リンク",
+          "type": "repeater",
+          "validation": {
+            "subFields": [
+              {
+                "slug": "platform",
+                "label": "種類（web / facebook など）",
+                "type": "string"
+              },
+              {
+                "slug": "label",
+                "label": "表示名",
+                "type": "string"
+              },
+              {
+                "slug": "url",
+                "label": "アドレス",
+                "type": "url"
+              }
+            ]
+          }
+        },
+        {
+          "slug": "office_name",
+          "label": "連絡先：名称",
+          "type": "string"
+        },
+        {
+          "slug": "office_address",
+          "label": "連絡先：住所",
+          "type": "string"
+        },
+        {
+          "slug": "office_tel",
+          "label": "連絡先：電話",
+          "type": "string"
+        },
+        {
+          "slug": "office_fax",
+          "label": "連絡先：FAX",
+          "type": "string"
+        },
+        {
+          "slug": "office_email",
+          "label": "連絡先：メール",
+          "type": "string"
+        },
+        {
+          "slug": "site_operator",
+          "label": "このサイトの運営者",
+          "type": "string"
+        },
+        {
+          "slug": "notice_date",
+          "label": "告示日（例：2027-04-02）",
+          "type": "string"
+        },
+        {
+          "slug": "election_date",
+          "label": "投票日（例：2027-04-11）",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "slug": "policies",
+      "label": "目指すこと",
+      "labelSingular": "目指すこと",
+      "supports": [
+        "revisions"
+      ],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "見出し（1文字目が丸で囲まれます）",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "summary",
+          "label": "ひと言",
+          "type": "text"
+        },
+        {
+          "slug": "detail",
+          "label": "くわしい説明",
+          "type": "text"
+        },
+        {
+          "slug": "sort_order",
+          "label": "並び順（小さい数字が先）",
+          "type": "integer"
+        }
+      ]
+    },
+    {
+      "slug": "achievements",
+      "label": "3期12年の実績",
+      "labelSingular": "実績",
+      "supports": [
+        "revisions"
+      ],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "見出し（1文字目が丸で囲まれます）",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "text",
+          "label": "説明",
+          "type": "text"
+        },
+        {
+          "slug": "sort_order",
+          "label": "並び順（小さい数字が先）",
+          "type": "integer"
+        }
+      ]
+    },
+    {
+      "slug": "history",
+      "label": "これまでの歩み",
+      "labelSingular": "歩み",
+      "supports": [
+        "revisions"
+      ],
+      "fields": [
+        {
+          "slug": "date_label",
+          "label": "時期（例：2014年、2026年4月、20代）",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "title",
+          "label": "出来事",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "detail",
+          "label": "くわしく",
+          "type": "text"
+        },
+        {
+          "slug": "sort_order",
+          "label": "並び順（小さい数字が先）",
+          "type": "integer"
+        }
+      ]
+    },
+    {
+      "slug": "posts",
+      "label": "活動報告",
+      "labelSingular": "活動報告",
+      "supports": [
+        "drafts",
+        "revisions",
+        "search"
+      ],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "見出し",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "date",
+          "label": "日付",
+          "type": "datetime",
+          "required": true
+        },
+        {
+          "slug": "body",
+          "label": "本文（改行もそのまま出ます）",
+          "type": "text",
+          "searchable": true
+        },
+        {
+          "slug": "image",
+          "label": "写真",
+          "type": "image"
+        },
+        {
+          "slug": "link_url",
+          "label": "関連リンク",
+          "type": "url"
+        }
+      ]
+    }
+  ],
+  "content": {
+    "site": [
+      {
+        "id": "site-main",
+        "slug": "main",
+        "status": "published",
+        "data": {
+          "title": "サイトの基本情報",
+          "candidate_name": "森田 浩文",
+          "candidate_kana": "もりた ひろふみ",
+          "candidate_title": "前 吉野ヶ里町議会 副議長・あいちゃん農園 代表",
+          "election_label": "佐賀県議会議員選挙 2027",
+          "district": "神埼市・吉野ヶ里町選挙区",
+          "catchphrase": "神埼・吉野ヶ里の声を、県政へ。",
+          "photo_url": "assets/img/hero.jpg",
+          "lead": "前 吉野ヶ里町議会副議長の森田浩文です。3期12年、吉野ヶ里町議会議員として町政に携わってまいりました。",
+          "message_title": "神埼・吉野ヶ里の声を届けたい。",
+          "message_body": "2026年の町長・町議選には出馬せず、任期満了で退任いたしました。12年間、ご支持・ご支援を賜り、本当にありがとうございました。\n\n神埼市・吉野ヶ里町は、暮らしや文化を共にする佐賀県東部の重要な地域です。脊振山の豊かな自然、肥沃な農地、吉野ヶ里公園などの歴史と文化、目達原駐屯地、2本の国道やインターなどの充実したインフラ、そして福岡に隣接する地理的な優位性。可能性にあふれています。さらに、スノーピーク社やSUMCO社など、大きな企業進出のチャンスも迎えています。\n\nこのポテンシャルを最大限に生かしていくためには、より豊かな知識と経験値をもって、佐賀県庁へ声を届けていく存在が必要です。特に吉野ヶ里町では、これまで直接県政へ声を上げる存在はおりませんでした。\n\n2000年前の都であった神埼・吉野ヶ里の誇りを胸に、佐賀の成長戦略「モリタくさん」な暮らしの実現を、ともに描いてまいりましょう。",
+          "policy_heading_title": "県政パンチ！",
+          "policy_heading_lead": "現状維持に未来なし！挑みます！",
+          "slogans": "県政パンチ！\n佐賀の成長戦略\n現状維持に未来なし！",
+          "highlights": [
+            {
+              "value": "3",
+              "unit": "期",
+              "label": "吉野ヶ里町議会議員"
+            },
+            {
+              "value": "12",
+              "unit": "年",
+              "label": "町議会での活動"
+            },
+            {
+              "value": "48",
+              "unit": "回",
+              "label": "一般質問（48回すべての議会で登壇）"
+            },
+            {
+              "value": "2",
+              "unit": "回／日",
+              "label": "街頭でのご挨拶（毎日、朝と夕方）"
+            }
+          ],
+          "bio": "吉野ヶ里町（旧 東脊振村）の松隈で生まれ育ちました。生まれたときから体が大きく、幼稚園のころから小学生に間違われることもありましたが、性格は臆病で引っ込み思案。大人しい子どもでした。\n\n中学時代には、長く不登校に陥った時期もあります。この経験が、子どもの引きこもりやいじめの問題に向き合い、見守り活動に取り組む原点になっています。\n\n神埼高校では、空手に打ち込みながら柔道部のキャプテンを務め、体育祭では応援団、文化祭ではバンド活動にも参加しました。\n\n福岡大学へ進学し、19年間ふるさとを離れました。司法書士や弁護士を志しながら、さまざまな職種を経験。法律家への道はかないませんでしたが、その知識と経験を生かして20代で起業し、経営コンサルタント、不動産会社、飲食店を経営しました。\n\n一方で、余命宣告を受けるほどの大病と、2度の大手術も経験し、奇跡的に乗り越えました。事業は株式上場を目指せるほどに成長しましたが、2008年のリーマンショックに直面。その経験を経て、ふるさとと共に生きる道を選び、吉野ヶ里町に戻って「吉野ヶ里あいちゃん農園」を立ち上げました。\n\n農業を軸に地域と向き合うなかで、政治の道へ。吉野ヶ里町議会で3期12年、副議長も務め、48回すべての議会で一般質問に立ちました。いまは毎日、朝と夕方の2回、街頭でご挨拶を続けています。\n\nすべての経験を、佐賀の未来へ。神埼市・吉野ヶ里町を、もっと強く、豊かに。",
+          "profile_facts": [
+            {
+              "label": "生まれ",
+              "value": "1973年（昭和48年）／吉野ヶ里町（旧 東脊振村）松隈"
+            },
+            {
+              "label": "学歴",
+              "value": "東脊振小学校・東脊振中学校／神埼高等学校 卒業（1993年）／福岡大学法学部 卒業（1997年）"
+            },
+            {
+              "label": "主な役職",
+              "value": "前 吉野ヶ里町議会 副議長（2014年〜2026年・3期）／元 佐賀中部広域連合議会 副議長／吉野ヶ里町子どもクラブ連絡協議会 会長／吉野ヶ里町商工会 会員／消防団員（馬連廻しも担当）／交通安全指導員"
+            },
+            {
+              "label": "仕事",
+              "value": "株式会社吉野ヶ里あいちゃん農園 代表／神埼せふり野あいちゃん農園 代表／kitchenあいちゃん農園 オーナーシェフ"
+            },
+            {
+              "label": "その他",
+              "value": "猟師／野菜ソムリエ／（元）総合格闘家"
+            },
+            {
+              "label": "趣味",
+              "value": "バンド活動（ベーシスト＆ギタリスト。ヘビーメタル、ハードロック、ジャズ、フュージョン）"
+            },
+            {
+              "label": "日課",
+              "value": "筋トレ・空手・キックボクシング"
+            },
+            {
+              "label": "体格",
+              "value": "183cm・100kg（O型）"
+            },
+            {
+              "label": "家族",
+              "value": "【要入力】"
+            }
+          ],
+          "sns": [
+            {
+              "platform": "instagram",
+              "label": "Instagram",
+              "url": "https://www.instagram.com/hirohumimorita/"
+            },
+            {
+              "platform": "facebook",
+              "label": "Facebook",
+              "url": "https://www.facebook.com/hirohumi.morita.9"
+            },
+            {
+              "platform": "line",
+              "label": "LINE",
+              "url": "https://line.me/ti/p/jH6SQe39eZ"
+            },
+            {
+              "platform": "tiktok",
+              "label": "TikTok",
+              "url": "https://www.tiktok.com/@moritahiro"
+            }
+          ],
+          "farm_title": "生産する八百屋。",
+          "farm_name": "吉野ヶ里あいちゃん農園／神埼せふり野あいちゃん農園",
+          "farm_lead": "脊振山のふもと、吉野ヶ里町の棚田で、イタリア野菜をはじめ世界の野菜やハーブを育てています。",
+          "farm_body": "手作りの有機肥料を使い、化学肥料に頼らない昔ながらの農法で、200品種を超える野菜を育てています。採れた野菜は、全国のご家庭やホテル、飲食店へ農園から直接届けています。\n\nテレビ番組「満天☆青空レストラン」や「ごちそうマエストロ」にも出演し、農業を通じた地域振興をPRしています。農園では、中学生の職場体験学習も受け入れています。\n\n農業を志した原点は、母（あいちゃん）から贈られた野菜と米に、もう一度立ち上がる力をもらったことでした。",
+          "farm_facts": [
+            {
+              "value": "200",
+              "unit": "品種",
+              "label": "育てている野菜（約）"
+            },
+            {
+              "value": "200",
+              "unit": "m",
+              "label": "棚田のある里山の標高"
+            }
+          ],
+          "farm_shops": [
+            {
+              "name": "Farmers' Kitchen & Marche あいちゃん農園",
+              "place": "佐賀市天神 アバンセ1階",
+              "desc": "農園で育てた季節の野菜をふんだんに使った料理が楽しめる、直営の農園レストランです。"
+            }
+          ],
+          "farm_note": "営業時間や定休日は、農園のサイトでご確認ください。",
+          "farm_links": [
+            {
+              "platform": "web",
+              "label": "農園のサイト",
+              "url": "https://www.yoshinogariyasai.com/"
+            },
+            {
+              "platform": "facebook",
+              "label": "Facebook",
+              "url": "https://www.facebook.com/inakayasai/"
+            }
+          ],
+          "office_name": "森田浩文 後援会事務所",
+          "office_address": "〒842-0101 佐賀県神埼郡吉野ヶ里町松隈1386番地",
+          "office_tel": "0952-97-8084",
+          "office_fax": "0952-52-6108",
+          "office_email": "inakayasai@gmail.com",
+          "site_operator": "森田浩文 後援会事務所",
+          "notice_date": "2027-04-02",
+          "election_date": "2027-04-11"
+        }
+      }
+    ],
+    "policies": [
+      {
+        "id": "policy-01",
+        "slug": "policy-01",
+        "status": "published",
+        "data": {
+          "title": "農業で産業革命、稼げる県政を実現",
+          "summary": "農業者の育成と所得の向上。「食」で日本を支える産業を、佐賀から！",
+          "detail": "後継者の育成、農業所得の向上、そして革新的なスマート農業へ。自ら農園を営む立場から、農地と担い手が減っていく現実に向き合い、食の安全保障を支えます。",
+          "sort_order": 10
+        }
+      },
+      {
+        "id": "policy-02",
+        "slug": "policy-02",
+        "status": "published",
+        "data": {
+          "title": "歴史文化の魅力も再点火！佐賀県東部の要衝へ",
+          "summary": "SnowPeak 吉野ヶ里、SUMCO 社の進出を契機に、企業誘致・定住促進を。",
+          "detail": "脊振山の豊かな自然、吉野ヶ里公園などの歴史と文化、福岡に隣接する地理的な優位性。2000年前の都であった神埼・吉野ヶ里の可能性を、最大限に生かします。",
+          "sort_order": 20
+        }
+      },
+      {
+        "id": "policy-03",
+        "slug": "policy-03",
+        "status": "published",
+        "data": {
+          "title": "国道34号・385号沿線を“稼ぐ動脈”へ",
+          "summary": "企業・人・モノを集約し、地域経済を再点火！",
+          "detail": "2本の国道とインターチェンジなど、充実したインフラを地域の稼ぐ力に変えていきます。",
+          "sort_order": 30
+        }
+      },
+      {
+        "id": "policy-04",
+        "slug": "policy-04",
+        "status": "published",
+        "data": {
+          "title": "発達障がい者（児）支援・教育行政を“本気”で",
+          "summary": "困りごとのある子どもたちへ、切れ目のない支援を。教育の機会を十分に保障します。",
+          "detail": "中学時代に、長く学校に通えなかった時期があります。その経験が、子どもの引きこもりやいじめの問題に向き合う原点です。佐賀県はこの分野の先進地。医療・教育・福祉の連携を、さらに強くしていきます。",
+          "sort_order": 40
+        }
+      },
+      {
+        "id": "policy-05",
+        "slug": "policy-05",
+        "status": "published",
+        "data": {
+          "title": "新幹線・県立大学・オスプレイ・諫早湾干拓……国策課題",
+          "summary": "賛否が分かれる問題こそ、責任ある政治で県政パンチ！",
+          "sort_order": 50
+        }
+      },
+      {
+        "id": "policy-06",
+        "slug": "policy-06",
+        "status": "published",
+        "data": {
+          "title": "山を守り、大地を豊かに、災害に強い地域へ",
+          "summary": "豪雨災害対策、城原川ダム、内水氾濫対策をグレードアップ。",
+          "detail": "山間部の土砂災害対策、城原川ダム対策、平野部の内水氾濫対策で、地域を守ります。",
+          "sort_order": 60
+        }
+      }
+    ],
+    "achievements": [
+      {
+        "id": "achievement-01",
+        "slug": "achievement-01",
+        "status": "published",
+        "data": {
+          "title": "農と食の安全保障",
+          "text": "農園経営のノウハウを生かし、共同乾燥施設の整備など、農業基盤の強化に取り組みました。佐賀県は「農と食の都」です。",
+          "sort_order": 10
+        }
+      },
+      {
+        "id": "achievement-02",
+        "slug": "achievement-02",
+        "status": "published",
+        "data": {
+          "title": "発達障がい者（児）支援を推進",
+          "text": "佐賀県はこの分野の先進地。医療機関との連携強化を進めてきました。",
+          "sort_order": 20
+        }
+      },
+      {
+        "id": "achievement-03",
+        "slug": "achievement-03",
+        "status": "published",
+        "data": {
+          "title": "誰一人取り残さない地域交通の実現",
+          "text": "大病の後遺症で、長く車を運転できなかった経験から、AIデマンドタクシー「よしくる」の導入を実現しました。",
+          "sort_order": 30
+        }
+      },
+      {
+        "id": "achievement-04",
+        "slug": "achievement-04",
+        "status": "published",
+        "data": {
+          "title": "学校給食の充実と無償化の推進",
+          "text": "米飯給食の導入、小学校給食の完全無償化を実現し、中学校給食の無償化への道筋もつけました。県内小中学校の給食の一律無償化を、県の施策へ。",
+          "sort_order": 40
+        }
+      },
+      {
+        "id": "achievement-05",
+        "slug": "achievement-05",
+        "status": "published",
+        "data": {
+          "title": "子ども宅食による見守り支援",
+          "text": "「子ども食堂」や「子ども宅食事業」に参加し、地域全体での見守りを築いてきました。",
+          "sort_order": 50
+        }
+      },
+      {
+        "id": "achievement-06",
+        "slug": "achievement-06",
+        "status": "published",
+        "data": {
+          "title": "人と動物が共生できる地域づくり",
+          "text": "猫の不妊去勢手術や保護活動への行政支援を提言し、制度化を実現しました。",
+          "sort_order": 60
+        }
+      },
+      {
+        "id": "achievement-07",
+        "slug": "achievement-07",
+        "status": "published",
+        "data": {
+          "title": "町の中心地づくりと公共施設の整備",
+          "text": "統合庁舎の建設や図書館の整備、PFI手法の活用など、新しい行政の手法を提案しました。",
+          "sort_order": 70
+        }
+      },
+      {
+        "id": "achievement-08",
+        "slug": "achievement-08",
+        "status": "published",
+        "data": {
+          "title": "健康長寿とスポーツ振興",
+          "text": "文化体育館のトレーニングルームの整備を実現し、健康づくりの環境を整えました。",
+          "sort_order": 80
+        }
+      },
+      {
+        "id": "achievement-09",
+        "slug": "achievement-09",
+        "status": "published",
+        "data": {
+          "title": "ふるさと納税の活用促進",
+          "text": "寄付制度を活用した財源の確保と、地場産業の振興、地域環境の整備に貢献しました。",
+          "sort_order": 90
+        }
+      },
+      {
+        "id": "achievement-10",
+        "slug": "achievement-10",
+        "status": "published",
+        "data": {
+          "title": "災害に強い地域づくりを促進",
+          "text": "山間部の土砂災害対策、城原川ダム対策、平野部の内水氾濫対策に取り組んできました。",
+          "sort_order": 100
+        }
+      },
+      {
+        "id": "achievement-11",
+        "slug": "achievement-11",
+        "status": "published",
+        "data": {
+          "title": "交通安全の見守り活動",
+          "text": "交通安全指導員として、中副交差点で子どもたちの通学を見守っています。左折レーンの開設も実現しました。",
+          "sort_order": 110
+        }
+      }
+    ],
+    "history": [
+      {
+        "id": "history-01",
+        "slug": "history-01",
+        "status": "published",
+        "data": {
+          "date_label": "1973年",
+          "title": "吉野ヶ里町（旧 東脊振村）松隈に生まれる",
+          "sort_order": 10
+        }
+      },
+      {
+        "id": "history-02",
+        "slug": "history-02",
+        "status": "published",
+        "data": {
+          "date_label": "1993年",
+          "title": "神埼高等学校を卒業",
+          "detail": "空手に打ち込みながら柔道部のキャプテンを務め、応援団やバンド活動にも参加。",
+          "sort_order": 20
+        }
+      },
+      {
+        "id": "history-03",
+        "slug": "history-03",
+        "status": "published",
+        "data": {
+          "date_label": "1997年",
+          "title": "福岡大学法学部を卒業",
+          "detail": "法律家を志しながら、さまざまな職種を経験。",
+          "sort_order": 30
+        }
+      },
+      {
+        "id": "history-04",
+        "slug": "history-04",
+        "status": "published",
+        "data": {
+          "date_label": "20代",
+          "title": "起業し、会社を経営",
+          "detail": "経営コンサルタント、不動産会社、飲食店を経営。",
+          "sort_order": 40
+        }
+      },
+      {
+        "id": "history-05",
+        "slug": "history-05",
+        "status": "published",
+        "data": {
+          "date_label": "2008年",
+          "title": "リーマンショックに直面",
+          "detail": "ふるさとと共に生きる道を選び、吉野ヶ里町へ戻る。",
+          "sort_order": 50
+        }
+      },
+      {
+        "id": "history-06",
+        "slug": "history-06",
+        "status": "published",
+        "data": {
+          "date_label": "2009年",
+          "title": "吉野ヶ里あいちゃん農園を開園",
+          "detail": "耕作放棄地を開墾して、農業を始める。",
+          "sort_order": 60
+        }
+      },
+      {
+        "id": "history-07",
+        "slug": "history-07",
+        "status": "published",
+        "data": {
+          "date_label": "2011年",
+          "title": "株式会社吉野ヶ里あいちゃん農園を設立",
+          "detail": "生産から加工・販売までを手がける六次産業化に取り組み、農園レストランも開く。",
+          "sort_order": 70
+        }
+      },
+      {
+        "id": "history-08",
+        "slug": "history-08",
+        "status": "published",
+        "data": {
+          "date_label": "2014年",
+          "title": "吉野ヶ里町議会議員に初当選",
+          "sort_order": 80
+        }
+      },
+      {
+        "id": "history-09",
+        "slug": "history-09",
+        "status": "published",
+        "data": {
+          "date_label": "2015年",
+          "title": "佐賀市のアバンセに農園レストランを開店",
+          "detail": "Farmers' Kitchen & Marche あいちゃん農園。",
+          "sort_order": 90
+        }
+      },
+      {
+        "id": "history-10",
+        "slug": "history-10",
+        "status": "published",
+        "data": {
+          "date_label": "2026年2月",
+          "title": "佐賀県議会議員選挙への挑戦の意向を報告",
+          "sort_order": 100
+        }
+      },
+      {
+        "id": "history-11",
+        "slug": "history-11",
+        "status": "published",
+        "data": {
+          "date_label": "2026年4月",
+          "title": "吉野ヶ里町議会議員の任期を満了（3期12年）",
+          "detail": "副議長も務め、48回すべての議会で一般質問に立つ。",
+          "sort_order": 110
+        }
+      }
+    ],
+    "posts": [
+      {
+        "id": "post-20261110",
+        "slug": "post-20261110",
+        "status": "published",
+        "data": {
+          "title": "吉野ヶ里町の合併20周年記念式典に参列しました",
+          "date": "2026-11-10T09:00:00+09:00",
+          "body": "吉野ヶ里町の合併20周年を記念する式典に参列しました。\n\n街頭活動は、朝は新庁舎前、夕方は神埼市内で、毎日1日2回続けています。\n\n（Facebook の投稿をもとにした要約です）",
+          "link_url": "https://www.facebook.com/hirohumi.morita.9"
+        }
+      },
+      {
+        "id": "post-20261101",
+        "slug": "post-20261101",
+        "status": "published",
+        "data": {
+          "title": "毎日の街頭活動を続けています",
+          "date": "2026-11-01T09:00:00+09:00",
+          "body": "町議会議員を退任してから8か月。街頭活動を、毎日休まず続けています。\n\n佐賀県は、都道府県の魅力度ランキングでは下位でも、住む幸せは高い県だと考えています。その力を最大限に生かせる県政を目指します。\n\n（Facebook の投稿をもとにした要約です）",
+          "link_url": "https://www.facebook.com/hirohumi.morita.9"
+        }
+      },
+      {
+        "id": "post-20261031",
+        "slug": "post-20261031",
+        "status": "published",
+        "data": {
+          "title": "吉野ヶ里町議会の報告会に参加しました",
+          "date": "2026-10-31T09:00:00+09:00",
+          "body": "吉野ヶ里町議会の報告会に参加しました。\n\n後援会だより2026「佐賀の成長戦略」も発行しています。\n\n（Facebook の投稿をもとにした要約です）",
+          "link_url": "https://www.facebook.com/hirohumi.morita.9"
+        }
+      },
+      {
+        "id": "post-20260223",
+        "slug": "post-20260223",
+        "status": "published",
+        "data": {
+          "title": "県政を目指す考えを報告しました",
+          "date": "2026-02-23T09:00:00+09:00",
+          "body": "4月の町長選挙・町議会議員選挙には出ず、県政を目指す考えを報告しました。\n\n3期12年、48回の一般質問に一度も休まず臨んできました。町から選ばれた県議会議員がいない吉野ヶ里町の声を、直接県政へ届けたいと考えています。\n\n（Facebook の投稿をもとにした要約です）",
+          "link_url": "https://www.facebook.com/hirohumi.morita.9/posts/pfbid0Fyet58nTHJjFzxT2ZkQSMjEfp8bHR2qN2nnEQga5W4PBWJUwjRqEcFUQ8Q3DA3JJl"
+        }
+      }
+    ]
+  }
+}

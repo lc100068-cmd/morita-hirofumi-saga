@@ -1,12 +1,14 @@
-// Cloudflare で公開するための設定（いまのサイトを、そのまま静的なファイルとして配信する）
+// 予備：管理画面なしで、いまのサイトをそのまま静的なファイルとして Cloudflare に置くときの設定
+// （ふだんは emdash/ の EmDash 版を使います。手順は emdash/README.md）
 //
 // - "name" が公開アドレスの前半になります：https://<name>.<アカウントのサブドメイン>.workers.dev
+//   EmDash 版（morita-hirofumi）とぶつからないよう、別の名前にしてあります。
 //   変えたいときは、ここを書き換えて GitHub に入れると、次の公開から新しい名前になります。
 // - 公開するファイルから外すもの（作業用の資料など）は .assetsignore に書いてあります。
 // - 独自ドメイン（例：morita-hirofumi.com）を使うときは、Cloudflare の管理画面でこの Worker に割り当てます。
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "morita-hirofumi",
+  "name": "morita-hirofumi-static",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./",

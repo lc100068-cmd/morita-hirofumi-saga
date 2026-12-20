@@ -4,6 +4,19 @@
 
 メールマガジンは行わないことになったため、サイトからは外しました（`gas/` の中のメール配信の仕組みは使いません）。
 
+## 公開のしかたは2とおり
+
+| | 内容の直し方 | 置き場所 | 説明 |
+|---|---|---|---|
+| **EmDash 版**（これから使うもの） | ブラウザの管理画面（パスキーでログイン） | Cloudflare | [emdash/README.md](emdash/README.md) |
+| いまの版 | `data/site.json` を直す／Apps Script の管理画面 | GitHub Pages | このファイル |
+
+見た目と動き（`index.html`・`assets/`・`tools/site-render.mjs`）は2つで共通です。デザインを直すときは、このフォルダの一番上のファイルを直せば、EmDash 版にも次の公開から反映されます。
+
+---
+
+以下は「いまの版」の説明です。
+
 ## 画面は2つ
 
 | 画面 | 使う人 | 置き場所 |
@@ -12,10 +25,10 @@
 | **管理画面**（`gas/Admin.html`） | 運営チーム | Google Apps Script（無料） |
 
 ```
- 一般の方 ──▶ 公開サイト ──(内容を取得 / メルマガ登録)──▶ Apps Script ──▶ スプレッドシート
-                                                              ▲              （読者・記事・設定）
- 運営チーム ──▶ 管理画面（Googleログイン必須）────────────────┘
-                     └─ 活動報告を書く → サイト掲載 → 読者へメール配信（Gmail）
+ 一般の方 ──▶ 公開サイト ──(内容を取得)──▶ Apps Script ──▶ スプレッドシート
+                                                   ▲              （記事・設定）
+ 運営チーム ──▶ 管理画面（Googleログイン必須）─────┘
+                     └─ 活動報告を書く → サイト掲載
 ```
 
 ### 公開サイトの内容
@@ -25,14 +38,12 @@
 - これまでの活動（年表）
 - 活動報告（管理画面から投稿したものが新しい順に並ぶ）
 - SNS（各SNSへのリンク＋Instagram 投稿の埋め込み）
-- メルマガ登録フォーム（同意チェック・確認メール付き）
 
 ### 管理画面でできること
 - 活動報告の作成・編集・公開／下書き、写真アップロード
-- 自分へのテスト送信、読者への一斉配信（送信上限を超えた分は自動で順次送信）
-- 読者一覧・検索・配信停止・CSV ダウンロード、紙の申込書からの手入力追加
 - サイトの文章・政策・年表・SNS・Instagram 埋め込みの編集
-- 選挙日程に合わせた注意表示（告示前の投票依頼表現の警告、選挙期間中のメール表示義務の自動挿入、投票日当日の更新・配信停止）
+- 選挙日程に合わせた注意表示（告示前の投票依頼表現の警告、投票日当日の更新停止）
+- ※ メール配信・読者管理の機能も入っていますが、メールマガジンは行わないので使いません
 
 ## はじめかた
 1. [docs/SETUP.md](docs/SETUP.md) の手順で、スプレッドシート・Apps Script・GitHub Pages を設定
@@ -58,7 +69,9 @@ gas/Admin.html          管理画面
 gas/appsscript.json     Apps Script の設定
 docs/                   手順書・注意事項
 tools/build-static.mjs  検索エンジン・AI検索むけのファイルを作る
-wrangler.jsonc          Cloudflare で公開するための設定（.assetsignore・_headers・404.html も）
+tools/site-render.mjs   ページを組み立てる処理（EmDash 版と共通）
+wrangler.jsonc          予備：いまの版をそのまま Cloudflare に置く設定（.assetsignore・_headers・404.html も）
+emdash/                 EmDash 版（Cloudflare・管理画面つき）
 llms.txt / robots.txt / sitemap.xml   tools/build-static.mjs が作る
 ```
 
@@ -77,18 +90,9 @@ llms.txt / robots.txt / sitemap.xml   tools/build-static.mjs が作る
 | `farm` | 「農園とお店」の欄 |
 
 ## Cloudflare で公開する
-サイトのファイルは GitHub に置いたまま、Cloudflare をこのリポジトリにつなぎます。つないだあとは、GitHub の `main` に変更が入るたびに、Cloudflare の公開サイトも自動で更新されます。
+Cloudflare では **EmDash 版** を使います。手順は [emdash/README.md](emdash/README.md) を見てください（Cloudflare で「リポジトリをインポート」するときに、ルートディレクトリを `emdash` にします）。
 
-1. Cloudflare のアカウントを作る（無料のプランで動きます）
-2. Cloudflare の管理画面で「Workers & Pages」→「作成」→「リポジトリをインポート（Import a repository）」
-3. GitHub と連携して、このリポジトリを選ぶ
-4. プロジェクト名を `morita-hirofumi`（`wrangler.jsonc` の `name` と同じ）にし、本番のブランチを `main` にして公開する
-5. 公開アドレス（`https://morita-hirofumi.<アカウントのサブドメイン>.workers.dev/`）を、`data/site.json` の `settings.site_url` に入れて、`node tools/build-static.mjs` を実行する
-
-- 公開アドレスの前半は `wrangler.jsonc` の `name` で決まります。後半はアカウントを作るときに一度だけ決めるサブドメインです。
-- 独自ドメイン（例：`morita-hirofumi.com`）を使うときは、ドメインを用意して、Cloudflare の管理画面でこの Worker に割り当てます。
-- 公開されるのはサイト本体だけです。`docs/`・`gas/`・`tools/` などの作業用ファイルは `.assetsignore` で外しています。
-- ファイルごとの設定（文字コードなど）は `_headers`、見つからないページの表示は `404.html` です。
+予備として、管理画面なしで「いまの版」をそのまま Cloudflare に置くこともできます。そのときはルートディレクトリを空のままにし、プロジェクト名を `morita-hirofumi-static`（`wrangler.jsonc` の `name` と同じ）にします。公開されるのはサイト本体だけで、`docs/`・`gas/`・`tools/`・`emdash/` などは `.assetsignore` で外しています。
 
 ## 検索エンジン・AI検索への対応
 `data/site.json` を書き換えたら、次を1回実行してください（Node.js だけで動きます）。

@@ -5,6 +5,7 @@ node_modules
 docs
 gas
 tools
+emdash
 README.md
 wrangler.jsonc
 package.json
