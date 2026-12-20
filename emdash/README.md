@@ -34,7 +34,7 @@ Cloudflare の [EmDash](https://github.com/emdash-cms/emdash)（Astro ででき�
 
 ### 1. Cloudflare の準備
 1. Cloudflare のアカウントを作る
-2. 管理画面の「R2」を開き、R2 を使えるようにする（写真の置き場所。無料の範囲で使えますが、支払い方法の登録を求められます）
+2. 管理画面の「R2」を開き、R2 を使えるようにする（写真の置き場所。月 10GB までは無料。始めるときに支払い方法の登録を求められることがあります）
 
 ### 2. このリポジトリをつなぐ
 1. 「Workers & Pages」→「作成」→「リポジトリをインポート（Import a repository）」→ GitHub と連携して、このリポジトリを選ぶ
@@ -45,10 +45,12 @@ Cloudflare の [EmDash](https://github.com/emdash-cms/emdash)（Astro ででき�
 | プロジェクト名（Project name） | `morita-hirofumi`（`cloudflare.config.ts` の `name` と同じにする） |
 | ビルドコマンド（Build command） | `pnpm run build` |
 | デプロイコマンド（Deploy command） | `pnpm exec cf deploy --prebuilt` |
-| ルートディレクトリ（詳細設定の Path / Root directory） | `emdash` |
-| 本番ブランチ | `main` |
+| ルートディレクトリ（Root directory。「詳細設定」の中にあることがあります） | `emdash` |
+| 本番ブランチ（Git branch） | `main` |
+| API トークン（API token） | 「新しいトークンを作成（Create new token）」のままでよい |
 
 3. 「保存してデプロイ」。初回は、データベース（D1）・写真置き場（R2）などが自動で作られます
+4. **初回の公開が D1（データベース）の権限で失敗したとき**：Cloudflare が自動で作るトークンには、D1 を作る権限が入っていません。右上のアイコン →「マイプロフィール（My Profile）」→「API トークン」で、さきほどできたトークンを編集し、「アカウント（Account）」→「D1」→「編集（Edit）」を足して保存してから、Worker の「デプロイ」画面でビルドをやり直す（Retry build）
 
 公開アドレスは `https://morita-hirofumi.<アカウントのサブドメイン>.workers.dev/` です。
 
