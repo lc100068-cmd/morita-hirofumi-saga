@@ -17,4 +17,4 @@ Disallow: /docs/
 Disallow: /gas/
 Disallow: /tools/
 
-Sitemap: https://lc100068-cmd.github.io/moritasan-Saga-Prefectural-Assembly-election/sitemap.xml
+Sitemap: https://lc100068-cmd.github.io/morita-hirofumi/sitemap.xml
