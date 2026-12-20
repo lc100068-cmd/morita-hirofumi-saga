@@ -86,10 +86,6 @@
     });
   }
 
-  /* ---------- メルマガの表示切り替え（config.js の NEWSLETTER_ENABLED） ---------- */
-  var NEWSLETTER = cfg.NEWSLETTER_ENABLED === true;
-  $$('[data-newsletter]').forEach(function (n) { n.hidden = !NEWSLETTER; });
-
   /* ---------- 文字まわりの小さな部品 ---------- */
   /** 「、」「。」などの直後で区切った配列を返す（折り返し位置を文節の切れ目にそろえる） */
   function phrases(text) {
@@ -570,35 +566,6 @@
       });
     });
   })();
-
-  /* ---------- メルマガ登録 ---------- */
-  var nlForm = $('#nl-form');
-  if (nlForm) nlForm.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var f = e.target, status = $('#nl-status'), btn = f.querySelector('button[type=submit]');
-    function show(msg, ok) { status.textContent = msg; status.className = 'nl-status ' + (ok ? 'ok' : 'err'); }
-
-    var email = f.email.value.trim();
-    if (!f.email.checkValidity() || !email) { show('メールアドレスを正しく入力してください。'); f.email.focus(); return; }
-    if (!f.consent.checked) { show('配信への同意にチェックを入れてください。'); return; }
-    if (!cfg.API_URL) { show('（準備中）メルマガ登録の受付はまだ開始していません。'); return; }
-
-    btn.disabled = true; show('送信しています…', true);
-    var body = new URLSearchParams({
-      action: 'subscribe', email: email, name: f.name.value.trim(), consent: 'yes', website: f.website.value, source: 'site',
-    });
-    fetch(cfg.API_URL, { method: 'POST', body: body })
-      .then(function (r) { return r.json(); })
-      .then(function (d) {
-        if (!d.ok) throw new Error(d.error || '登録できませんでした。');
-        if (d.status === 'already') show('このメールアドレスはすでに登録されています。', true);
-        else if (d.status === 'pending') show('確認メールを送りました。メール内のリンクを開いて登録を完了してください。', true);
-        else show('ご登録ありがとうございます。', true);
-        f.reset();
-      })
-      .catch(function (err) { show(err.message && !/fetch|JSON/i.test(err.message) ? err.message : '通信に失敗しました。時間をおいて再度お試しください。'); })
-      .then(function () { btn.disabled = false; });
-  });
 
   /* ---------- スマホメニュー ---------- */
   var menuBtn = $('.menu-btn'), nav = $('#gnav');

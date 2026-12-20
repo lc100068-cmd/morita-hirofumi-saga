@@ -190,8 +190,6 @@
       <a href="#profile">プロフィール</a>
       <a href="#history">歩み</a>
       <a href="#reports">活動報告</a>
-      <!-- メルマガ：config.js の NEWSLETTER_ENABLED が true のときだけ表示されます -->
-      <a href="#newsletter" data-newsletter hidden>メルマガ登録</a>
       <a href="#sns" class="nav-cta">SNSをフォロー</a>
       <!-- 文字サイズの切り替え（えらんだ大きさは、この端末に保存されます） -->
       <div class="fs-toggle" role="group" aria-label="文字サイズ">
@@ -282,7 +280,6 @@
         <p class="hero-catch" id="hero-catch"><!-- build:hero-catch -->神埼・吉野ヶ里の声を、県政へ。<!-- /build:hero-catch --></p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#vision"><span class="btn-label">目指すことを読む</span><span class="btn-arrow" aria-hidden="true"></span></a>
-          <a class="text-link" href="#newsletter" data-newsletter hidden>活動報告をメールで受け取る</a>
         </div>
       </div>
     </div>
@@ -467,36 +464,6 @@
     </div>
   </section>
 
-  <!-- メルマガ：config.js の NEWSLETTER_ENABLED が true のときだけ表示されます -->
-  <section class="section newsletter" id="newsletter" aria-labelledby="newsletter-h" data-newsletter hidden>
-    <div class="wrap newsletter-grid">
-      <header class="newsletter-head">
-        <h2 id="newsletter-h"><span>活動報告を</span><span>メールで受け取る</span></h2>
-        <p class="nl-lead" data-bind="newsletter_lead">日々の活動報告をメールでお届けします。いつでも配信停止できます。</p>
-      </header>
-      <form class="nl-form" id="nl-form" novalidate>
-        <div class="field">
-          <label for="nl-email">メールアドレス <span class="req">必須</span></label>
-          <input id="nl-email" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="example@mail.com">
-        </div>
-        <div class="field">
-          <label for="nl-name">お名前 <span class="opt">任意</span></label>
-          <input id="nl-name" name="name" type="text" autocomplete="name" maxlength="50" placeholder="佐賀 太郎">
-        </div>
-        <!-- ボット対策（人には見えない欄） -->
-        <div class="hp" aria-hidden="true">
-          <label>Webサイト<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
-        </div>
-        <label class="consent">
-          <input type="checkbox" name="consent" value="yes" required>
-          <span data-bind="consent_text">森田浩文（事務所）から、活動報告および選挙に関する情報（選挙運動用電子メールを含む）をメールで受け取ることに同意します。</span>
-        </label>
-        <button class="btn btn-primary btn-block" type="submit">登録する</button>
-        <p class="nl-status" id="nl-status" role="status" aria-live="polite"></p>
-        <p class="nl-note">ご登録いただいたメールアドレスは、活動報告の配信にのみ使用します。登録後に届く確認メールのリンクを開くと登録が完了します。配信停止は各メールの末尾からいつでもできます。</p>
-      </form>
-    </div>
-  </section>
 </main>
 
 <footer class="site-footer">

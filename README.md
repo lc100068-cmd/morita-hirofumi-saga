@@ -1,6 +1,8 @@
 # 森田浩文 活動サイト
 
-佐賀県議会議員選挙（2027年4月2日告示／4月11日投票）に向けた、森田浩文さんの活動報告・政策・SNS をまとめたサイトと、メールマガジンの仕組みです。
+佐賀県議会議員選挙（2027年4月2日告示／4月11日投票）に向けた、森田浩文さんの活動報告・政策・SNS をまとめたサイトです。
+
+メールマガジンは行わないことになったため、サイトからは外しました（`gas/` の中のメール配信の仕組みは使いません）。
 
 ## 画面は2つ
 
@@ -48,7 +50,7 @@ python3 -m http.server 8000
 index.html              公開サイト
 config.js               Apps Script の URL を設定する
 assets/css/style.css    デザイン（色は先頭の :root で変更可）
-assets/js/main.js       表示・メルマガ登録の処理
+assets/js/main.js       表示と動きの処理
 assets/img/             画像
 data/site.json          予備データ（API 未設定時に表示）
 gas/Code.gs             Apps Script 本体（API・メール配信）
@@ -107,7 +109,6 @@ node tools/build-static.mjs
 
 `robots.txt` と `llms.txt` は、サイトが独自の住所（ドメインの一番上）にあるときに読まれます。いまの GitHub Pages の住所（`/moritasan-…/` の下）では読まれません。
 
-- メルマガの表示：`config.js` の `NEWSLETTER_ENABLED` を `true` にすると戻ります。
 - SNS で共有したときの画像は `assets/img/ogp.jpg` です。
 
 ## メモ

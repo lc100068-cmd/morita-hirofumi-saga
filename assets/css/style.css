@@ -162,9 +162,9 @@ h1, h2, h3 {
 .btn:active { transform: translateY(1px); }
 .btn-primary { background: var(--yellow); color: var(--ink); }
 .btn-primary::before { background: var(--yellow-soft); }
-/* 明るい面の上では、のぼりの緑に白い文字 */
-.newsletter .btn-primary, .post-dialog .btn-primary { background: var(--green-strong); color: #fff; }
-.newsletter .btn-primary::before, .post-dialog .btn-primary::before { background: var(--green); }
+/* 明るい面（ダイアログ）の上では、のぼりの緑に白い文字 */
+.post-dialog .btn-primary { background: var(--green-strong); color: #fff; }
+.post-dialog .btn-primary::before { background: var(--green); }
 .btn-line { background: transparent; color: var(--ink); border-color: var(--ink); padding-inline: 34px; }
 .btn-line::before { background: var(--ink); }
 .btn-line:hover { color: var(--paper); }
@@ -762,7 +762,7 @@ h1, h2, h3 {
  * ============================================================ */
 .sns { background: var(--green); color: var(--on-dark); padding-block: clamp(72px, 10vw, 136px); }
 .sns-head h2 { font-size: clamp(2rem, 1.2rem + 3.6vw, 3.75rem); letter-spacing: .1em; line-height: 1.4; }
-.sns-head h2 span, .newsletter-head h2 span { display: inline-block; }
+.sns-head h2 span { display: inline-block; }
 .sns-lead { margin-top: var(--s5); max-width: 30em; color: var(--on-dark-soft); }
 .sns-body { margin-top: var(--s7); }
 .sns-links { display: flex; flex-wrap: wrap; gap: var(--s3); }
@@ -795,33 +795,6 @@ h1, h2, h3 {
 @media (min-width: 900px) {
   .sns-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); column-gap: var(--s7); align-items: start; }
   .sns-body { margin-top: 14px; }
-}
-
-/* ============================================================
- * 15. メルマガ（config.js の NEWSLETTER_ENABLED が true のときだけ表示）
- * ============================================================ */
-.newsletter { border-top: 1px solid var(--line); }
-.newsletter-head h2 { font-size: var(--t-xl); letter-spacing: .1em; line-height: 1.5; }
-.nl-lead { margin-top: var(--s4); color: var(--ink-soft); }
-.nl-form { margin-top: var(--s6); }
-.field { margin-bottom: var(--s5); }
-.field label { display: block; font-weight: 700; font-size: var(--t-sm); letter-spacing: .1em; margin-bottom: 8px; }
-.req, .opt { display: inline-block; margin-left: 8px; padding: 1px 8px; font-size: .6875rem; font-weight: 700; letter-spacing: .1em; vertical-align: 1px; }
-.req { background: var(--ink); color: var(--paper); }
-.opt { border: 1px solid var(--ink-soft); color: var(--ink-soft); }
-.field input { width: 100%; min-height: 56px; padding: 12px 16px; border: 1px solid var(--ink); border-radius: 2px; background: #fff; color: var(--ink); font: inherit; font-size: 1rem; letter-spacing: .04em; }
-.field input::placeholder { color: #8A939B; }
-.field input:focus-visible { outline-offset: 2px; }
-.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-.consent { display: flex; gap: 12px; align-items: flex-start; min-height: 44px; margin: var(--s2) 0 var(--s5); font-size: var(--t-sm); line-height: 1.8; cursor: pointer; }
-.consent input { flex: none; width: 24px; height: 24px; margin: 2px 0 0; accent-color: var(--green); }
-.nl-status { min-height: 1.9em; margin-top: var(--s3); font-size: var(--t-sm); font-weight: 700; }
-.nl-status.ok { color: var(--green); }
-.nl-status.err { color: #9E2B1C; }
-.nl-note { margin-top: var(--s2); font-size: .875rem; line-height: 1.8; color: var(--ink-soft); }
-@media (min-width: 900px) {
-  .newsletter-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: var(--s8); align-items: start; }
-  .nl-form { margin-top: 0; }
 }
 
 /* ============================================================
