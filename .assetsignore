@@ -1,5 +1,6 @@
 # Cloudflare で公開しないもの（作業用の資料・管理画面のプログラム・設定ファイル）
 .git
+.nojekyll
 .github
 node_modules
 docs
