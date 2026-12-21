@@ -17,4 +17,4 @@ Disallow: /docs/
 Disallow: /gas/
 Disallow: /tools/
 
-Sitemap: https://lc100068-cmd.github.io/morita-hirofumi-saga/sitemap.xml
+Sitemap: https://morita-hirofumi.pages.dev/sitemap.xml

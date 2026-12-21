@@ -119,7 +119,7 @@ node tools/build-static.mjs
 
 サイトの住所（URL）を変えたときは、`data/site.json` の `settings.site_url` を直してから実行してください。`canonical`・`og:url`・`og:image` も書き換わります。
 
-`robots.txt` と `llms.txt` は、サイトが独自の住所（ドメインの一番上）にあるときに読まれます。いまの GitHub Pages の住所（`/morita-hirofumi-saga/` の下）では読まれません。
+`robots.txt` と `llms.txt` は、サイトが独自の住所（ドメインの一番上）にあるときに読まれます。正式な住所（`settings.site_url`）は 2026-12-21 から Cloudflare Pages の https://morita-hirofumi.pages.dev/ にしており、そこでは読まれます。GitHub Pages の住所（`/morita-hirofumi-saga/` の下）では読まれません。
 
 - SNS で共有したときの画像は `assets/img/ogp.jpg` です。
 
