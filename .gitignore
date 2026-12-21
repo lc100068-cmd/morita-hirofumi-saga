@@ -1,3 +1,4 @@
 # Cloudflare の作業用（公開しない・GitHub に入れない）
 .wrangler/
 node_modules/
+dist/

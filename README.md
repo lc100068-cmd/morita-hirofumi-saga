@@ -94,10 +94,12 @@ Cloudflare では **EmDash 版** を使います。手順は [emdash/README.md](
 
 予備として、管理画面なしで「いまの版」をそのまま Cloudflare に置くこともできます。そのときはルートディレクトリを空のままにし、プロジェクト名を `morita-hirofumi-static`（`wrangler.jsonc` の `name` と同じ）にします。公開されるのはサイト本体だけで、`docs/`・`gas/`・`tools/`・`emdash/` などは `.assetsignore` で外しています。
 
-**いまはこの「いまの版」を Cloudflare に置いています**（2026-12-21 から）。
+**いまはこの「いまの版」を Cloudflare Pages に置いています**（2026-12-21 から）。
 
-- 公開アドレス：https://morita-hirofumi-static.lc100068.workers.dev/
-- `main` に変更が入るたびに、Cloudflare が自動で公開し直します（Cloudflare 側の本番ブランチは `main`）
+- 公開アドレス：https://morita-hirofumi.pages.dev/
+- Cloudflare Pages の設定：プロジェクト名 `morita-hirofumi`、本番ブランチ `main`、ビルドコマンド `node tools/build-pages.mjs`、出力ディレクトリ `dist`
+- `tools/build-pages.mjs` が `.assetsignore` に書いたもの以外を `dist/` に集めます（Cloudflare Pages は `.assetsignore` を読まないため）
+- `main` に変更が入るたびに、Cloudflare が自動で公開し直します
 - GitHub Pages の版もそのまま公開しています
 
 ## 検索エンジン・AI検索への対応
