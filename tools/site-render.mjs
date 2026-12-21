@@ -109,6 +109,7 @@ export function renderSite(d, template, opt = {}) {
   // よくある質問（ページに書いてある内容だけで作る）
   const faq = [
     [`${plainName}さんは、どんな人ですか？`, [s.candidate_title, s.lead].filter(Boolean).join('。').replace(/。。/g, '。')],
+    s.election_label && s.district && [`${plainName}さんは、どの選挙区から挑戦しますか？`, `${s.election_label}（${s.district}）への挑戦を表明しています。`],
     policies.length && [`${plainName}さんが目指していることは何ですか？`, policies.map((p, i) => `${i + 1}. ${p.title}${p.summary ? '：' + p.summary : ''}`).join(' ')],
     achievements.length && ['これまでの実績は？', achievements.map((a) => a.title).join('、') + '。'],
     (s.office_tel || s.office_email) && ['連絡先は？', [s.office_name, s.office_address, s.office_tel && '電話 ' + s.office_tel, s.office_fax && 'FAX ' + s.office_fax, s.office_email && 'メール ' + s.office_email].filter(Boolean).join('　')],
