@@ -41,7 +41,7 @@
     { "platform": "instagram", "label": "Instagram", "url": "https://www.instagram.com/" },
     { "platform": "x", "label": "X（旧Twitter）", "url": "https://x.com/" },
     { "platform": "facebook", "label": "Facebook", "url": "https://www.facebook.com/" },
-    { "platform": "line", "label": "LINE公式アカウント", "url": "https://lin.ee/TzHAmIw" }
+    { "platform": "line", "label": "LINE", "url": "https://lin.ee/TzHAmIw" }
   ],
   "instagram": [],
   "posts": [

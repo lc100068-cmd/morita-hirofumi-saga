@@ -83,7 +83,7 @@ const SEED = {
     ['instagram', 'Instagram', 'https://www.instagram.com/'],
     ['x', 'X（旧Twitter）', 'https://x.com/'],
     ['facebook', 'Facebook', 'https://www.facebook.com/'],
-    ['line', 'LINE公式アカウント', 'https://lin.ee/TzHAmIw'],
+    ['line', 'LINE', 'https://lin.ee/TzHAmIw'],
   ],
   instagram: [],
   posts: [],
